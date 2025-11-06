@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification System Demo - Fixed</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+        .notification-badge-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 p-8">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">IT Asset Dashboard</h1>
+                    <p class="text-gray-600 mt-2">Notification System - Fixed Version Demo</p>
+                </div>
+                <div class="relative">
+                    <button 
+                        id="notification-bell"
+                        class="relative p-3 hover:bg-gray-100 rounded-full transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-600">
+                            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+                            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+                        </svg>
+                        <span id="notification-badge" class="absolute top-2 right-2 h-3 w-3 bg-red-500 rounded-full notification-badge-pulse"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Card -->
+        <div class="bg-green-50 border-l-4 border-green-500 p-4 mb-8 rounded-lg">
+            <div class="flex items-center">
+                <svg class="w-6 h-6 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <div>
+                    <h3 class="text-green-800 font-semibold">Notification System Fixed!</h3>
+                    <p class="text-green-700 text-sm">Click the bell icon above to see working notifications</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-xl font-bold text-gray-900 mb-4">🎯 What You're Seeing</h2>
+            <div class="space-y-3 text-gray-700">
+                <div class="flex items-start">
+                    <span class="text-green-500 mr-2 font-bold">✓</span>
+                    <span>Red badge on notification bell (indicates unread notifications)</span>
+                </div>
+                <div class="flex items-start">
+                    <span class="text-green-500 mr-2 font-bold">✓</span>
+                    <span>Click the bell to open notification panel</span>
+                </div>
+                <div class="flex items-start">
+                    <span class="text-green-500 mr-2 font-bold">✓</span>
+                    <span>7 sample notifications with different types</span>
+                </div>
+                <div class="flex items-start">
+                    <span class="text-green-500 mr-2 font-bold">✓</span>
+                    <span>Color-coded icons (Success, Warning, Error, Info)</span>
+                </div>
+                <div class="flex items-start">
+                    <span class="text-green-500 mr-2 font-bold">✓</span>
+                    <span>Smart timestamps ("2 hours ago", "1 day ago")</span>
+                </div>
+                <div class="flex items-start">
+                    <span class="text-green-500 mr-2 font-bold">✓</span>
+                    <span>Click any notification to mark it as read</span>
+                </div>
+                <div class="flex items-start">
+                    <span class="text-green-500 mr-2 font-bold">✓</span>
+                    <span>Use "Mark All as Read" and "Clear All" buttons</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test Console -->
+        <div class="bg-gray-900 text-green-400 rounded-lg shadow-lg p-6 font-mono text-sm">
+            <div class="mb-4">
+                <span class="text-gray-500">// Open browser console (F12) and try these commands:</span>
+            </div>
+            <div class="space-y-2">
+                <div class="text-yellow-300">notificationSystem.add('Test', 'This is a test!', 'success');</div>
+                <div class="text-yellow-300">notificationSystem.markAllAsRead();</div>
+                <div class="text-yellow-300">notificationSystem.getData();</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Panel -->
+    <div id="notifications-panel" class="fixed top-28 right-8 w-[600px] bg-white rounded-lg shadow-2xl hidden border border-gray-200" style="z-index: 1000; max-height: 80vh;">
+        <div class="p-4 border-b border-gray-200 flex justify-between items-center">
+            <h2 class="text-xl font-bold text-gray-900">Notifications</h2>
+            <button id="close-notifications" type="button" class="text-gray-500 hover:text-gray-700">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <div id="notifications-container" class="p-4 space-y-3 overflow-y-auto" style="max-height: 500px;">
+            <!-- Notifications will be loaded here -->
+        </div>
+        <div class="p-4 border-t border-gray-200 flex gap-2">
+            <button id="mark-all-read-btn" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-md transition-colors">
+                Mark All as Read
+            </button>
+            <button id="clear-all-notifications-btn" class="flex-1 bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-md transition-colors">
+                Clear All
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ============ NOTIFICATION SYSTEM (Embedded Demo) ============
+        
+        let notificationsData = [];
+        
+        function escapeHTML(str) {
+            if (typeof str !== 'string') return '';
+            return str.replace(/[&<>"']/g, (match) => {
+                return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[match];
+            });
+        }
+        
+        function generateSampleNotifications() {
+            const now = new Date();
+            return [
+                { id: 1, title: 'Low Stock Alert', message: 'Laptop inventory in Manila office is running low. Only 5 units remaining.', type: 'warning', timestamp: new Date(now - 2 * 60 * 60 * 1000), read: false },
+                { id: 2, title: 'Maintenance Schedule', message: '15 monitors are scheduled for maintenance this week.', type: 'info', timestamp: new Date(now - 5 * 60 * 60 * 1000), read: false },
+                { id: 3, title: 'New Asset Added', message: 'Dell XPS 15 has been successfully added to the inventory.', type: 'success', timestamp: new Date(now - 24 * 60 * 60 * 1000), read: false },
+                { id: 4, title: 'Asset Retired', message: '3 laptops have been marked as retired and removed from active inventory.', type: 'error', timestamp: new Date(now - 2 * 24 * 60 * 60 * 1000), read: false },
+                { id: 5, title: 'Assignment Update', message: 'Laptop ABC123 has been assigned to John Doe in Engineering Department.', type: 'info', timestamp: new Date(now - 3 * 24 * 60 * 60 * 1000), read: false },
+                { id: 6, title: 'Warranty Expiring Soon', message: '10 laptops have warranties expiring within the next 30 days.', type: 'warning', timestamp: new Date(now - 4 * 24 * 60 * 60 * 1000), read: false },
+                { id: 7, title: 'Inventory Audit Complete', message: 'Q4 2024 inventory audit has been completed. All assets accounted for.', type: 'success', timestamp: new Date(now - 5 * 24 * 60 * 60 * 1000), read: true }
+            ];
+        }
+        
+        function formatNotificationTime(timestamp) {
+            const now = new Date();
+            const diff = now - timestamp;
+            const minutes = Math.floor(diff / 60000);
+            const hours = Math.floor(diff / 3600000);
+            const days = Math.floor(diff / 86400000);
+            
+            if (minutes < 60) return minutes <= 1 ? 'Just now' : `${minutes} minutes ago`;
+            else if (hours < 24) return hours === 1 ? '1 hour ago' : `${hours} hours ago`;
+            else if (days < 7) return days === 1 ? '1 day ago' : `${days} days ago`;
+            else return timestamp.toLocaleDateString();
+        }
+        
+        function getNotificationIcon(type) {
+            const icons = {
+                success: `<svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`,
+                warning: `<svg class="w-5 h-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>`,
+                error: `<svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`,
+                info: `<svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`
+            };
+            return icons[type] || icons.info;
+        }
+        
+        function renderNotification(notification) {
+            const bgClass = notification.read ? 'bg-gray-50' : 'bg-white';
+            const borderClass = notification.read ? 'border border-gray-200' : 'border border-blue-100 border-l-4 border-l-blue-500';
+            
+            return `
+                <div class="notification-item ${bgClass} p-4 rounded-lg ${borderClass} hover:shadow-md transition-all cursor-pointer" data-notification-id="${notification.id}">
+                    <div class="flex items-start gap-3">
+                        <div class="flex-shrink-0 mt-1">${getNotificationIcon(notification.type)}</div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-2 mb-1">
+                                <h3 class="font-semibold text-gray-900 text-sm">${escapeHTML(notification.title)}</h3>
+                                ${!notification.read ? '<span class="flex-shrink-0 w-2 h-2 bg-blue-500 rounded-full mt-1"></span>' : ''}
+                            </div>
+                            <p class="text-gray-600 text-sm leading-relaxed">${escapeHTML(notification.message)}</p>
+                            <span class="text-xs text-gray-400 mt-2 inline-block">${formatNotificationTime(notification.timestamp)}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function renderNotifications() {
+            const container = document.getElementById('notifications-container');
+            const badge = document.getElementById('notification-badge');
+            
+            if (notificationsData.length === 0) {
+                container.innerHTML = '<div class="text-center py-12"><svg class="w-16 h-16 mx-auto text-gray-300 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg><p class="text-gray-500 text-sm font-medium">No notifications</p><p class="text-gray-400 text-xs mt-1">You\'re all caught up!</p></div>';
+                badge.classList.add('hidden');
+                return;
+            }
+            
+            container.innerHTML = notificationsData.map(n => renderNotification(n)).join('');
+            badge.classList.toggle('hidden', !notificationsData.some(n => !n.read));
+            
+            document.querySelectorAll('.notification-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const id = parseInt(this.dataset.notificationId);
+                    const notification = notificationsData.find(n => n.id === id);
+                    if (notification && !notification.read) {
+                        notification.read = true;
+                        renderNotifications();
+                    }
+                });
+            });
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            notificationsData = generateSampleNotifications();
+            renderNotifications();
+            
+            document.getElementById('notification-bell').addEventListener('click', () => {
+                document.getElementById('notifications-panel').classList.toggle('hidden');
+            });
+            
+            document.getElementById('close-notifications').addEventListener('click', () => {
+                document.getElementById('notifications-panel').classList.add('hidden');
+            });
+            
+            document.getElementById('mark-all-read-btn').addEventListener('click', () => {
+                notificationsData.forEach(n => n.read = true);
+                renderNotifications();
+                alert('All notifications marked as read!');
+            });
+            
+            document.getElementById('clear-all-notifications-btn').addEventListener('click', () => {
+                if (confirm('Clear all notifications?')) {
+                    notificationsData = [];
+                    renderNotifications();
+                    alert('All notifications cleared!');
+                }
+            });
+            
+            // Global API
+            window.notificationSystem = {
+                add: (title, message, type) => {
+                    notificationsData.unshift({ id: Date.now(), title, message, type, timestamp: new Date(), read: false });
+                    renderNotifications();
+                },
+                getData: () => notificationsData
+            };
+            
+            console.log('%c🎉 Notification System Demo Loaded!', 'color: #22c55e; font-size: 16px; font-weight: bold;');
+            console.log('%cTry: notificationSystem.add("Test", "Hello!", "success")', 'color: #3b82f6;');
+        });
+    </script>
+</body>
+</html>

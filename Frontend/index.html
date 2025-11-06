@@ -1,0 +1,2261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Asset Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- SheetJS for Excel export functionality -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white text-gray-900">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-black text-white flex flex-col border-r border-gray-800">
+            <div class="p-6 text-2xl font-bold border-b border-gray-800">
+                IT Asset
+                <span class="block text-sm font-normal text-gray-400">Inventory System</span>
+            </div>
+            <nav id="sidebar-nav" class="flex-1 px-4 py-6 space-y-2">
+                <!-- Main Navigation -->
+                <div class="space-y-1">
+                    <!-- Dashboard -->
+                    <a href="#" data-page="dashboard" class="nav-link flex items-center px-4 py-3 text-sm font-medium bg-red-600 rounded-md transition-colors">
+                        <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                        Dashboard
+                    </a>
+                    
+                    <!-- Reports -->
+                    <a href="#" data-page="reports" class="nav-link flex items-center px-4 py-3 text-sm font-medium text-gray-300 hover:bg-gray-800 rounded-md transition-colors">
+                        <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        Reports
+                    </a>
+                    
+                    <!-- AI Insights -->
+                    <a href="#" data-page="ai-insights" class="nav-link flex items-center px-4 py-3 text-sm font-medium text-gray-300 hover:bg-gray-800 rounded-md transition-colors">
+                        <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h-1.73c-.34.6-.98 1-1.73 1-.74 0-1.39-.4-1.73-1H11v4.27c.6.34 1 .98 1 1.73a2 2 0 0 1-4 0c0-.74.4-1.39 1-1.73V15H4.73c-.34.6-.98 1-1.73 1a2 2 0 0 1 0-4c.74 0 1.39.4 1.73 1H9V9.73A2 2 0 0 1 12 2z"></path></svg>
+                        AI Insights
+                    </a>
+                    
+                    <!-- Integrations -->
+                    <a href="#" data-page="integrations" class="nav-link flex items-center px-4 py-3 text-sm font-medium text-gray-300 hover:bg-gray-800 rounded-md transition-colors">
+                        <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 1v6m0 6v6m6-12h-6m6 0h6m-18 0h6m-6 0H1m17.7 4.3l-4.2 4.2m0 0l-4.2 4.2m4.2-4.2l4.2 4.2M6.3 6.3l4.2 4.2"></path></svg>
+                        Integrations
+                    </a>
+                </div>
+                
+                <!-- Divider -->
+                <div class="border-t border-gray-800 my-4"></div>
+                
+                <!-- Inventory Navigation -->
+                <div class="space-y-1">
+                    <div class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                        Inventory Management
+                    </div>
+                    
+                    <!-- IT Asset Inventory -->
+                    <a href="#" data-page="inventory" class="nav-link flex items-center px-4 py-3 text-sm font-medium text-gray-300 hover:bg-gray-800 rounded-md transition-colors">
+                        <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                        IT Asset Inventory
+                    </a>
+                    
+                    <!-- Laptop Assignee GBS+ -->
+                    <a href="#" data-page="assignee" class="nav-link flex items-center px-4 py-3 text-sm font-medium text-gray-300 hover:bg-gray-800 rounded-md transition-colors">
+                        <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                        Laptop Assignee GBS+
+                    </a>
+                    
+                    <!-- FA IT Asset -->
+                    <a href="#" data-page="fa-asset" class="nav-link flex items-center px-4 py-3 text-sm font-medium text-gray-300 hover:bg-gray-800 rounded-md transition-colors">
+                        <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                        FA IT Asset
+                    </a>
+                    
+                    <!-- Monitor -->
+                    <a href="#" data-page="monitor" class="nav-link flex items-center px-4 py-3 text-sm font-medium text-gray-300 hover:bg-gray-800 rounded-md transition-colors">
+                        <svg class="w-5 h-5 mr-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                        Monitor
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main content -->
+        <main class="flex-1 flex flex-col overflow-hidden bg-white">
+            <!-- Header -->
+            <header class="flex justify-between items-center p-6 bg-white border-b border-gray-200">
+                <h1 id="page-title" class="text-2xl font-semibold text-gray-900">Dashboard</h1>
+                <div class="relative">
+                    <button 
+                        type="button"
+                        id="notification-bell"
+                        class="relative p-2 hover:bg-gray-100 rounded-full transition-colors cursor-pointer"
+                        style="pointer-events: auto !important;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 text-gray-600 pointer-events-none">
+                            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+                            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+                        </svg>
+                        <span id="notification-badge" class="absolute top-1 right-1 h-2 w-2 bg-red-500 rounded-full pointer-events-none"></span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Notifications Panel -->
+            <div id="notifications-panel" class="fixed top-20 right-6 w-[600px] bg-white rounded-lg shadow-2xl hidden border border-gray-200" style="z-index: 1000;">
+                <div class="p-4 border-b border-gray-200 flex justify-between items-center">
+                    <h2 class="text-xl font-bold">Notifications</h2>
+                    <button id="close-notifications" type="button" class="text-gray-500 hover:text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div id="notifications-container" class="p-4 space-y-3 max-h-[500px] overflow-y-auto">
+                    <!-- Notifications will appear here dynamically -->
+                    <div class="text-center py-8">
+                        <svg class="w-16 h-16 mx-auto text-gray-300 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                        </svg>
+                        <p class="text-gray-500 text-sm">No notifications</p>
+                        <p class="text-gray-400 text-xs mt-1">You're all caught up!</p>
+                    </div>
+                </div>
+                <div class="p-4 border-t border-gray-200 flex gap-2">
+                    <button type="button" id="mark-all-read-btn" class="flex-1 bg-red-600 text-white py-2 px-4 rounded hover:bg-red-700 transition-colors">Mark All as Read</button>
+                    <button type="button" id="clear-all-notifications-btn" class="flex-1 bg-red-600 text-white py-2 px-4 rounded hover:bg-red-700 transition-colors">Clear All</button>
+                </div>
+            </div>
+
+            <!-- Page content: Dashboard -->
+            <div id="dashboard-page" class="page-content flex-1 p-6 overflow-y-auto bg-gray-50">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Total Assets -->
+                    <div class="bg-white border border-gray-200 p-6 rounded-lg col-span-1 md:col-span-2 lg:col-span-1 shadow-sm">
+                        <h3 class="text-gray-600 text-sm font-medium">Total Assets</h3>
+                        <p id="total-assets-count" class="text-4xl font-bold text-gray-900 mt-2">0</p>
+                    </div>
+
+                    <!-- Status Breakdown -->
+                    <div class="bg-white border border-gray-200 p-6 rounded-lg col-span-1 md:col-span-2 lg:col-span-1 shadow-sm">
+                         <h3 class="text-gray-600 text-sm font-medium mb-4">Status Breakdown</h3>
+                         <div id="status-breakdown-chart" class="space-y-3"></div>
+                    </div>
+
+                    <!-- By Category -->
+                    <div class="bg-white border border-gray-200 p-6 rounded-lg col-span-1 md:col-span-2 lg:col-span-2 shadow-sm">
+                        <h3 class="text-gray-600 text-sm font-medium mb-4">Assets By Category</h3>
+                        <div id="by-category-chart" class="space-y-3"></div>
+                    </div>
+                    
+                    <!-- Warranty & Lifecycle Alerts -->
+                    <div class="bg-white border border-gray-200 p-6 rounded-lg col-span-1 md:col-span-2 shadow-sm">
+                        <h3 class="text-gray-600 text-sm font-medium mb-4">Warranty & Lifecycle Alerts</h3>
+                        <div id="warranty-alerts" class="space-y-3 max-h-48 overflow-y-auto">
+                           <!-- Alerts will be injected here -->
+                        </div>
+                    </div>
+
+                    <!-- Recent Activities -->
+                    <div class="bg-white border border-gray-200 p-6 rounded-lg shadow-sm col-span-1 md:col-span-2">
+                         <div class="flex justify-between items-center mb-4">
+                             <h3 class="text-gray-600 text-sm font-medium">Recent Activities</h3>
+                             <div class="flex items-center gap-2">
+                                 <label class="text-xs text-gray-500">Filter:</label>
+                                 <select id="activity-filter" class="text-xs border border-gray-300 rounded px-2 py-1 bg-white">
+                                     <option value="all">All Activities</option>
+                                     <option value="system" selected>System Events Only</option>
+                                 </select>
+                             </div>
+                         </div>
+                         <div id="recent-activities" class="space-y-4 max-h-48 overflow-y-auto">
+                            <!-- Activity items will be injected here -->
+                         </div>
+                    </div>
+                   
+                    <!-- Floor/Location Heatmap -->
+                    <div class="bg-white border border-gray-200 p-6 rounded-lg shadow-sm col-span-1 md:grid-cols-2 lg:col-span-4">
+                        <h3 class="text-gray-600 text-sm font-medium mb-4">Asset Concentration by Location</h3>
+                        <div id="location-heatmap" class="overflow-x-auto">
+                           <!-- Heatmap table will be injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page content: Reports -->
+            <div id="reports-page" class="page-content flex-1 p-6 overflow-y-auto bg-gray-50 hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- IT Asset Inventory Report -->
+                    <div class="bg-white border border-gray-200 p-6 rounded-lg shadow-sm flex flex-col shadow-lg hover:shadow-red-500/20 transition-shadow">
+                        <div class="flex-grow">
+                            <h3 class="text-lg font-semibold text-white mb-2">IT Asset Inventory Report</h3>
+                            <p class="text-sm text-gray-400">All devices with filters (model, serial, status, floor).</p>
+                        </div>
+                        <button class="generate-report-btn mt-6 w-full bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors">
+                            Generate Report
+                        </button>
+                    </div>
+
+                    <!-- Laptop Assignee Report -->
+                    <div class="bg-white border border-gray-200 p-6 rounded-lg shadow-sm flex flex-col shadow-lg hover:shadow-red-500/20 transition-shadow">
+                        <div class="flex-grow">
+                            <h3 class="text-lg font-semibold text-white mb-2">Laptop Assignee Report (GBS+)</h3>
+                            <p class="text-sm text-gray-400">Device-to-employee mapping, active vs unassigned laptops.</p>
+                        </div>
+                        <button class="generate-report-btn mt-6 w-full bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors">
+                            Generate Report
+                        </button>
+                    </div>
+
+                    <!-- FA IT Asset Report -->
+                    <div class="bg-white border border-gray-200 p-6 rounded-lg shadow-sm flex flex-col shadow-lg hover:shadow-red-500/20 transition-shadow">
+                        <div class="flex-grow">
+                            <h3 class="text-lg font-semibold text-white mb-2">FA IT Asset Report</h3>
+                            <p class="text-sm text-gray-400">Fixed Assets (desktops, printers, servers) with depreciation/warranty details.</p>
+                        </div>
+                        <button class="generate-report-btn mt-6 w-full bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors">
+                            Generate Report
+                        </button>
+                    </div>
+
+                    <!-- Monitor Report -->
+                    <div class="bg-white border border-gray-200 p-6 rounded-lg shadow-sm flex flex-col shadow-lg hover:shadow-red-500/20 transition-shadow">
+                        <div class="flex-grow">
+                            <h3 class="text-lg font-semibold text-white mb-2">Monitor Report</h3>
+                            <p class="text-sm text-gray-400">Monitor assignments, available vs deployed count.</p>
+                        </div>
+                        <button class="generate-report-btn mt-6 w-full bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors">
+                            Generate Report
+                        </button>
+                    </div>
+
+                    <!-- Audit/Movement Report -->
+                    <div class="bg-white border border-gray-200 p-6 rounded-lg shadow-sm flex flex-col shadow-lg hover:shadow-red-500/20 transition-shadow">
+                        <div class="flex-grow">
+                            <h3 class="text-lg font-semibold text-white mb-2">Audit/Movement Report</h3>
+                            <p class="text-sm text-gray-400">History of asset transfers (who moved which device, when, and where).</p>
+                        </div>
+                        <button class="generate-report-btn mt-6 w-full bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors">
+                            Generate Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page content: Integrations -->
+            <div id="integrations-page" class="page-content flex-1 p-6 overflow-y-auto bg-gray-50 hidden">
+                <!-- Page Header -->
+                <div class="mb-6">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">System Integrations</h1>
+                    <p class="text-gray-600">Connect your IT Asset Management system with other enterprise platforms</p>
+                </div>
+
+                <!-- Key Benefits Banner -->
+                <div class="bg-gradient-to-r from-red-600 to-red-700 rounded-lg p-6 mb-6 text-white">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-white/20 p-3 rounded-lg">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-2xl font-bold mb-2">Seamless Data Flow Across Systems</h2>
+                            <p class="text-white/90 mb-4">Avoid data silos; asset information flows automatically into budgeting, purchasing, service workflows, and more.</p>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                                <div class="flex items-center gap-2">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span>Real-time synchronization</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span>Reduced manual entry</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span>Enhanced accuracy</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Available Integrations -->
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">Available Integrations</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- ERP Integration -->
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="bg-blue-100 p-3 rounded-lg">
+                                    <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                                    </svg>
+                                </div>
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Connected</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">ERP Systems</h3>
+                            <p class="text-gray-600 text-sm mb-4">SAP, Oracle ERP, Microsoft Dynamics</p>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-center gap-2 text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Asset procurement data
+                                </div>
+                                <div class="flex items-center gap-2 text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Financial records sync
+                                </div>
+                                <div class="flex items-center gap-2 text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Vendor management
+                                </div>
+                            </div>
+                            <button class="mt-4 w-full bg-gray-100 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-200 transition-colors text-sm font-medium">
+                                Configure
+                            </button>
+                        </div>
+
+                        <!-- Finance Integration -->
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="bg-green-100 p-3 rounded-lg">
+                                    <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Connected</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">Finance Systems</h3>
+                            <p class="text-gray-600 text-sm mb-4">QuickBooks, Xero, NetSuite</p>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-center gap-2 text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Budget allocation
+                                </div>
+                                <div class="flex items-center gap-2 text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Depreciation tracking
+                                </div>
+                                <div class="flex items-center gap-2 text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Cost center reporting
+                                </div>
+                            </div>
+                            <button class="mt-4 w-full bg-gray-100 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-200 transition-colors text-sm font-medium">
+                                Configure
+                            </button>
+                        </div>
+
+                        <!-- Procurement Integration -->
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="bg-purple-100 p-3 rounded-lg">
+                                    <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                                    </svg>
+                                </div>
+                                <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-xs font-semibold">Pending</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">Procurement</h3>
+                            <p class="text-gray-600 text-sm mb-4">Coupa, Ariba, Procurify</p>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-center gap-2 text-gray-700">
+                                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Purchase order automation
+                                </div>
+                                <div class="flex items-center gap-2 text-gray-700">
+                                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Supplier integration
+                                </div>
+                                <div class="flex items-center gap-2 text-gray-700">
+                                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Receiving workflow
+                                </div>
+                            </div>
+                            <button class="mt-4 w-full bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors text-sm font-medium">
+                                Connect Now
+                            </button>
+                        </div>
+
+                        <!-- ITSM Integration -->
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="bg-orange-100 p-3 rounded-lg">
+                                    <svg class="w-8 h-8 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                                    </svg>
+                                </div>
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Connected</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">ITSM Platforms</h3>
+                            <p class="text-gray-600 text-sm mb-4">ServiceNow, Jira Service Desk, Freshservice</p>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-center gap-2 text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Incident management
+                                </div>
+                                <div class="flex items-center gap-2 text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Change requests
+                                </div>
+                                <div class="flex items-center gap-2 text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Service catalog link
+                                </div>
+                            </div>
+                            <button class="mt-4 w-full bg-gray-100 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-200 transition-colors text-sm font-medium">
+                                Configure
+                            </button>
+                        </div>
+
+                        <!-- Maintenance Integration -->
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="bg-red-100 p-3 rounded-lg">
+                                    <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                </div>
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Connected</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">Maintenance</h3>
+                            <p class="text-gray-600 text-sm mb-4">Maximo, eMaint, UpKeep</p>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-center gap-2 text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Work order creation
+                                </div>
+                                <div class="flex items-center gap-2 text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Maintenance schedules
+                                </div>
+                                <div class="flex items-center gap-2 text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Asset condition tracking
+                                </div>
+                            </div>
+                            <button class="mt-4 w-full bg-gray-100 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-200 transition-colors text-sm font-medium">
+                                Configure
+                            </button>
+                        </div>
+
+                        <!-- ConnectPOS -->
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="bg-indigo-100 p-3 rounded-lg">
+                                    <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                                    </svg>
+                                </div>
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">Connected</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">ConnectPOS</h3>
+                            <p class="text-gray-600 text-sm mb-4">Point of Sale & Retail System</p>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-center gap-2 text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Inventory tracking
+                                </div>
+                                <div class="flex items-center gap-2 text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Sales data sync
+                                </div>
+                                <div class="flex items-center gap-2 text-gray-700">
+                                    <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Asset deployment
+                                </div>
+                            </div>
+                            <button class="mt-4 w-full bg-gray-100 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-200 transition-colors text-sm font-medium">
+                                Configure
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Integration Statistics -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-gray-600 text-sm">Active Integrations</span>
+                            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="text-3xl font-bold text-gray-900">5</div>
+                        <div class="text-xs text-gray-500 mt-1">of 6 configured</div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-gray-600 text-sm">Data Synced Today</span>
+                            <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            </svg>
+                        </div>
+                        <div class="text-3xl font-bold text-gray-900" id="integration-sync-count">0</div>
+                        <div class="text-xs text-gray-500 mt-1">records updated</div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-gray-600 text-sm">Sync Success Rate</span>
+                            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                            </svg>
+                        </div>
+                        <div class="text-3xl font-bold text-gray-900" id="integration-success-rate">--</div>
+                        <div class="text-xs text-gray-500 mt-1">last 30 days</div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-gray-600 text-sm">Last Sync</span>
+                            <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="text-3xl font-bold text-gray-900" id="integration-last-sync">Never</div>
+                        <div class="text-xs text-gray-500 mt-1">ago</div>
+                    </div>
+                </div>
+
+                <!-- Data Flow Visualization -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">Data Flow Architecture</h2>
+                    <p class="text-gray-600 mb-6">How your asset data flows between systems</p>
+                    
+                    <div class="flex flex-col items-center">
+                        <!-- Central Hub -->
+                        <div class="bg-red-600 text-white rounded-lg p-6 mb-8 shadow-lg">
+                            <div class="text-center">
+                                <svg class="w-12 h-12 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path>
+                                </svg>
+                                <div class="font-bold text-lg">IT Asset Management</div>
+                                <div class="text-sm text-white/80">Central Data Hub</div>
+                            </div>
+                        </div>
+
+                        <!-- Connected Systems -->
+                        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 w-full">
+                            <div class="bg-gray-50 border-2 border-blue-200 rounded-lg p-4 text-center hover:border-blue-400 transition-colors">
+                                <div class="text-2xl mb-2">📊</div>
+                                <div class="text-xs font-semibold text-gray-700">ERP</div>
+                                <div class="text-xs text-green-600 mt-1">✓ Active</div>
+                            </div>
+                            <div class="bg-gray-50 border-2 border-green-200 rounded-lg p-4 text-center hover:border-green-400 transition-colors">
+                                <div class="text-2xl mb-2">💰</div>
+                                <div class="text-xs font-semibold text-gray-700">Finance</div>
+                                <div class="text-xs text-green-600 mt-1">✓ Active</div>
+                            </div>
+                            <div class="bg-gray-50 border-2 border-gray-200 rounded-lg p-4 text-center hover:border-gray-400 transition-colors">
+                                <div class="text-2xl mb-2">🛒</div>
+                                <div class="text-xs font-semibold text-gray-700">Procurement</div>
+                                <div class="text-xs text-yellow-600 mt-1">⚠ Pending</div>
+                            </div>
+                            <div class="bg-gray-50 border-2 border-orange-200 rounded-lg p-4 text-center hover:border-orange-400 transition-colors">
+                                <div class="text-2xl mb-2">🎫</div>
+                                <div class="text-xs font-semibold text-gray-700">ITSM</div>
+                                <div class="text-xs text-green-600 mt-1">✓ Active</div>
+                            </div>
+                            <div class="bg-gray-50 border-2 border-red-200 rounded-lg p-4 text-center hover:border-red-400 transition-colors">
+                                <div class="text-2xl mb-2">🔧</div>
+                                <div class="text-xs font-semibold text-gray-700">Maintenance</div>
+                                <div class="text-xs text-green-600 mt-1">✓ Active</div>
+                            </div>
+                            <div class="bg-gray-50 border-2 border-indigo-200 rounded-lg p-4 text-center hover:border-indigo-400 transition-colors">
+                                <div class="text-2xl mb-2">💳</div>
+                                <div class="text-xs font-semibold text-gray-700">ConnectPOS</div>
+                                <div class="text-xs text-green-600 mt-1">✓ Active</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page content: IT Asset Inventory -->
+            <div id="inventory-page" class="page-content flex-1 p-6 overflow-y-auto bg-gray-50 hidden">
+                <!-- Action Bar -->
+                <div class="bg-white py-4">
+                    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                        <div class="flex items-center gap-2">
+                            <button id="add-asset-btn" class="bg-red-600 text-white px-4 py-2 flex items-center gap-2 hover:bg-red-700 rounded-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                Add Asset
+                            </button>
+                            <button id="bulk-upload-btn-inventory" class="bg-red-600 text-white px-4 py-2 flex items-center gap-2 hover:bg-red-700 rounded-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                Bulk Upload
+                            </button>
+                            <button id="delete-selected-btn-inventory" class="bg-white text-black px-4 py-2 flex items-center gap-2 border border-gray-600 hover:bg-gray-200 rounded-md">
+                               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                                Delete Selected
+                            </button>
+                        </div>
+                        <div class="relative w-full md:w-auto">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            <input id="search-inventory" type="text" placeholder="Search by Asset Type, Location, Description..." class="bg-white border border-gray-300 text-gray-900 w-full md:w-80 pl-10 pr-4 py-2 focus:outline-none focus:border-red-500 rounded-md">
+                        </div>
+                    </div>
+                </div>
+                <!-- Inventory Table -->
+                <div class="mt-4 overflow-x-auto">
+                    <div class="min-w-full">
+                        <div class="bg-red-600 flex text-left text-xs font-medium text-white uppercase tracking-wider rounded-t-lg">
+                            <div class="p-4 w-12 flex-shrink-0"><input type="checkbox" class="bg-white border-gray-300 rounded select-all-checkbox"></div>
+                            <div class="p-4 flex-1">Asset Type</div>
+                            <div class="p-4 flex-1">Location</div>
+                            <div class="p-4 flex-1">Description</div>
+                            <div class="p-4 flex-1">Model</div>
+                            <div class="p-4 flex-1">Status</div>
+                            <div class="p-4 flex-1">Count</div>
+                            <div class="p-4 flex-1">Notes</div>
+                            <div class="p-4 w-20 flex-shrink-0 text-center">Action</div>
+                        </div>
+                        <div id="inventory-table-body" class="bg-white rounded-b-lg border border-gray-200 border-t-0">
+                            <!-- Rows will be dynamically inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page content: Laptop Assignee -->
+            <div id="assignee-page" class="page-content flex-1 p-6 overflow-y-auto bg-gray-50 hidden">
+                 <div class="bg-white py-4">
+                    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                        <div class="flex items-center gap-2">
+                            <button id="add-assignee-btn" class="bg-red-600 text-white px-4 py-2 flex items-center gap-2 hover:bg-red-700 rounded-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                Add Laptop
+                            </button>
+                            <button id="bulk-upload-btn-assignee" class="bg-red-600 text-white px-4 py-2 flex items-center gap-2 hover:bg-red-700 rounded-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                Bulk Upload
+                            </button>
+                            <button id="delete-selected-btn-assignee" class="bg-white text-black px-4 py-2 flex items-center gap-2 border border-gray-600 hover:bg-gray-200 rounded-md">
+                               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                                Delete Selected
+                            </button>
+                        </div>
+                        <div class="relative w-full md:w-auto">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            <input id="search-assignee" type="text" placeholder="Search by Name, User ID, Computer Name..." class="bg-white border border-gray-300 text-gray-900 w-full md:w-96 pl-10 pr-4 py-2 focus:outline-none focus:border-red-500 rounded-md">
+                        </div>
+                    </div>
+                </div>
+                 <div class="mt-4 overflow-x-auto">
+                    <div class="min-w-full">
+                        <div class="bg-red-600 flex text-left text-xs font-medium text-white uppercase tracking-wider rounded-t-lg">
+                            <div class="p-4 w-12 flex-shrink-0"><input type="checkbox" class="bg-white border-gray-300 rounded select-all-checkbox"></div>
+                            <div class="p-4 flex-1">Full Name</div>
+                            <div class="p-4 flex-1">User ID</div>
+                            <div class="p-4 flex-1">Business Unit</div>
+                            <div class="p-4 flex-1">Computer Name</div>
+                            <div class="p-4 flex-1">Serial Number</div>
+                            <div class="p-4 flex-1">Model</div>
+                            <div class="p-4 flex-1">Remarks</div>
+                            <div class="p-4 w-20 flex-shrink-0 text-center">Action</div>
+                        </div>
+                        <div id="assignee-table-body" class="bg-white rounded-b-lg border border-gray-200 border-t-0">
+                           <!-- Rows will be dynamically inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Page content: FA IT Asset -->
+            <div id="fa-asset-page" class="page-content flex-1 p-6 overflow-y-auto bg-gray-50 hidden">
+                <div class="bg-white py-4">
+                    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                        <div class="flex items-center gap-2">
+                            <button id="add-fa-asset-btn" class="bg-red-600 text-white px-4 py-2 flex items-center gap-2 hover:bg-red-700 rounded-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                Add Asset
+                            </button>
+                            <button id="bulk-upload-btn-fa-asset" class="bg-red-600 text-white px-4 py-2 flex items-center gap-2 hover:bg-red-700 rounded-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                Bulk Upload
+                            </button>
+                            <button id="delete-selected-btn-fa-asset" class="bg-white text-black px-4 py-2 flex items-center gap-2 border border-gray-600 hover:bg-gray-200 rounded-md">
+                               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                                Delete Selected
+                            </button>
+                        </div>
+                        <div class="relative w-full md:w-auto">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            <input id="search-fa-asset" type="text" placeholder="Search by Location, Asset Type, Description..." class="bg-white border border-gray-300 text-gray-900 w-full md:w-96 pl-10 pr-4 py-2 focus:outline-none focus:border-red-500 rounded-md">
+                        </div>
+                    </div>
+                </div>
+                 <div class="mt-4 overflow-x-auto">
+                    <div class="min-w-full">
+                        <div class="bg-red-600 flex text-left text-xs font-medium text-white uppercase tracking-wider rounded-t-lg">
+                            <div class="p-4 w-12 flex-shrink-0"><input type="checkbox" class="bg-white border-gray-300 rounded select-all-checkbox"></div>
+                            <div class="p-2 flex-1">Location</div>
+                            <div class="p-2 flex-1">Asset Type</div>
+                            <div class="p-2 flex-1">Asset #</div>
+                            <div class="p-2 flex-1">Inventory #</div>
+                            <div class="p-2 flex-1">Asset Description</div>
+                            <div class="p-2 flex-1">Capitalized On</div>
+                            <div class="p-2 flex-1">Model</div>
+                            <div class="p-2 flex-1">Serial Number</div>
+                            <div class="p-2 flex-1">Asset Status</div>
+                            <div class="p-2 flex-1">Floor Location</div>
+                            <div class="p-2 w-20 flex-shrink-0 text-center">Action</div>
+                        </div>
+                        <div id="fa-asset-table-body" class="bg-white rounded-b-lg border border-gray-200 border-t-0">
+                           <!-- Rows will be dynamically inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page content: AI Insights -->
+            <div id="ai-insights-page" class="page-content flex-1 p-6 overflow-y-auto bg-gray-50 hidden">
+                <!-- AI Insights Header -->
+                <div class="bg-white rounded-lg shadow-sm mb-6">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-red-600 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h1M3 12h1M12 21v-1m6.364-1.636l-.707-.707m-12.728 0l-.707.707m0-12.728l.707-.707m12.728.707l-.707-.707"></path></svg>
+                            </div>
+                            <h1 class="text-2xl font-bold text-red-600">AI-Powered Insights</h1>
+                        </div>
+                    </div>
+                    
+                    <!-- Tabs Navigation -->
+                    <div class="flex gap-2 px-6 overflow-x-auto">
+                        <button class="ai-insight-tab px-6 py-3 font-medium text-sm whitespace-nowrap border-b-2 border-red-600 text-red-600 cursor-pointer transition-all" data-tab="overview">
+                            <span class="mr-2">📊</span> Overview
+                        </button>
+                        <button class="ai-insight-tab px-6 py-3 font-medium text-sm whitespace-nowrap border-b-2 border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300 cursor-pointer transition-all" data-tab="predictive">
+                            <span class="mr-2">🔮</span> Predictive
+                        </button>
+                        <button class="ai-insight-tab px-6 py-3 font-medium text-sm whitespace-nowrap border-b-2 border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300 cursor-pointer transition-all" data-tab="anomalies">
+                            <span class="mr-2">🔍</span> Anomalies
+                        </button>
+                        <button class="ai-insight-tab px-6 py-3 font-medium text-sm whitespace-nowrap border-b-2 border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300 cursor-pointer transition-all" data-tab="recommendations">
+                            <span class="mr-2">💡</span> Recommendations
+                        </button>
+                        <button class="ai-insight-tab px-6 py-3 font-medium text-sm whitespace-nowrap border-b-2 border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300 cursor-pointer transition-all" data-tab="trends">
+                            <span class="mr-2">📈</span> Trends
+                        </button>
+                        <button class="ai-insight-tab px-6 py-3 font-medium text-sm whitespace-nowrap border-b-2 border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300 cursor-pointer transition-all" data-tab="costs">
+                            <span class="mr-2">💰</span> Costs
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tab Content Container -->
+                <div id="ai-insight-content">
+                    <!-- Overview Tab -->
+                    <div id="ai-tab-overview" class="ai-tab-content">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <!-- Critical Recommendations -->
+                            <div class="bg-white border border-gray-200 p-6 rounded-lg shadow-sm lg:col-span-2">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center mr-3">
+                                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                    </div>
+                                    <h3 class="text-lg font-semibold text-gray-900">Critical Recommendations</h3>
+                                </div>
+                                <div id="critical-recommendations" class="space-y-3">
+                                    <!-- Recommendations will be injected here -->
+                                </div>
+                            </div>
+
+                            <!-- Quick Stats -->
+                            <div class="bg-white border border-gray-200 p-6 rounded-lg shadow-sm">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-4">Quick Stats</h3>
+                                <div id="quick-stats" class="space-y-3">
+                                    <!-- Stats will be injected here -->
+                                </div>
+                            </div>
+
+                            <!-- Asset Health Overview -->
+                            <div class="bg-white border border-gray-200 p-6 rounded-lg shadow-sm">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-12 h-12 bg-green-600 rounded-full flex items-center justify-center mr-3">
+                                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    </div>
+                                    <h3 class="text-lg font-semibold text-gray-900">Asset Health</h3>
+                                </div>
+                                <div id="asset-health-breakdown" class="space-y-3">
+                                    <!-- Health breakdown will be injected here -->
+                                </div>
+                            </div>
+
+                            <!-- Predictive Maintenance -->
+                            <div class="bg-white border border-gray-200 p-6 rounded-lg shadow-sm lg:col-span-2">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-12 h-12 bg-yellow-600 rounded-full flex items-center justify-center mr-3">
+                                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    </div>
+                                    <h3 class="text-lg font-semibold text-gray-900">Predictive Maintenance</h3>
+                                </div>
+                                <div id="predictive-maintenance" class="space-y-3">
+                                    <!-- Maintenance predictions will be injected here -->
+                                </div>
+                            </div>
+
+                            <!-- Optimization Opportunities -->
+                            <div class="bg-white border border-gray-200 p-6 rounded-lg shadow-sm lg:col-span-3">
+                                <div class="flex items-center mb-4">
+                                    <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center mr-3">
+                                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5h.01"></path></svg>
+                                    </div>
+                                    <h3 class="text-lg font-semibold text-gray-900">Optimization Opportunities</h3>
+                                </div>
+                                <div id="optimization-opportunities" class="space-y-3">
+                                    <!-- Optimization opportunities will be injected here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Costs Tab -->
+                    <div id="ai-tab-costs" class="ai-tab-content hidden">
+                        <!-- Cost Optimization Header -->
+                        <div class="mb-6">
+                            <h2 class="text-xl font-bold text-gray-900 flex items-center gap-2">
+                                <span class="text-2xl">💰</span> Cost Optimization
+                            </h2>
+                        </div>
+
+                        <!-- Top Metrics -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                            <div class="bg-gradient-to-br from-red-500 to-red-600 rounded-lg p-6 text-white">
+                                <div class="text-sm font-medium opacity-90 mb-1">Total Asset Value</div>
+                                <div id="total-asset-value" class="text-3xl font-bold mb-2">₱0</div>
+                                <div class="text-xs opacity-75">Based on current inventory</div>
+                            </div>
+                            <div class="bg-gradient-to-br from-red-500 to-red-600 rounded-lg p-6 text-white">
+                                <div class="text-sm font-medium opacity-90 mb-1">Maintenance Cost</div>
+                                <div id="maintenance-cost" class="text-3xl font-bold mb-2">₱0</div>
+                                <div class="text-xs opacity-75">Estimated annual spend</div>
+                            </div>
+                            <div class="bg-gradient-to-br from-red-500 to-red-600 rounded-lg p-6 text-white">
+                                <div class="text-sm font-medium opacity-90 mb-1">Avg Cost Per Asset</div>
+                                <div id="avg-cost-per-asset" class="text-3xl font-bold mb-2">₱0</div>
+                                <div class="text-xs opacity-75">Average across all types</div>
+                            </div>
+                        </div>
+
+                        <!-- Cost Breakdown -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                            <!-- Cost by Location -->
+                            <div class="bg-white rounded-lg p-6 border border-gray-200">
+                                <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                                    <span class="text-red-600">💵</span> Cost by Location
+                                </h3>
+                                <div id="cost-by-location" class="space-y-3">
+                                    <!-- Will be populated by JavaScript -->
+                                </div>
+                            </div>
+
+                            <!-- Cost by Category -->
+                            <div class="bg-white rounded-lg p-6 border border-gray-200">
+                                <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                                    <span class="text-red-600">❤️</span> Cost by Category
+                                </h3>
+                                <div id="cost-by-category" class="space-y-3">
+                                    <!-- Will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cost Savings Opportunities -->
+                        <div class="bg-white rounded-lg p-6 border border-gray-200">
+                            <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                                <span class="text-2xl">🏦</span> Cost Savings Opportunities
+                            </h3>
+                            <div id="cost-savings-opportunities">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Other tabs (Predictive, Anomalies, etc.) -->
+                    <div id="ai-tab-predictive" class="ai-tab-content hidden">
+                        <!-- Predictive Analytics Header -->
+                        <div class="mb-6">
+                            <h2 class="text-2xl font-bold text-gray-900 flex items-center gap-2">
+                                <span>🔮</span> Predictive Analytics
+                            </h2>
+                            <p class="text-gray-600 mt-2">Forecasting future trends, failures, demand, and performance</p>
+                        </div>
+
+                        <!-- Failure Predictions -->
+                        <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                            <div class="flex items-center gap-2 mb-4">
+                                <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                                </svg>
+                                <h3 class="text-xl font-bold text-gray-900">Failure Risk Predictions</h3>
+                            </div>
+                            <div id="failure-predictions-content">
+                                <!-- Content will be generated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Demand Forecasting -->
+                        <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                            <div class="flex items-center gap-2 mb-4">
+                                <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                </svg>
+                                <h3 class="text-xl font-bold text-gray-900">Asset Demand Forecast</h3>
+                            </div>
+                            <div id="demand-forecast-content">
+                                <!-- Content will be generated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Performance Predictions -->
+                        <div class="bg-white rounded-lg shadow-sm p-6">
+                            <div class="flex items-center gap-2 mb-4">
+                                <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                </svg>
+                                <h3 class="text-xl font-bold text-gray-900">Performance Outlook</h3>
+                            </div>
+                            <div id="performance-predictions-content">
+                                <!-- Content will be generated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="ai-tab-anomalies" class="ai-tab-content hidden">
+                        <!-- Anomaly Detection Header -->
+                        <div class="mb-6">
+                            <h2 class="text-2xl font-bold text-gray-900 flex items-center gap-2">
+                                <span>🔍</span> Anomaly Detection
+                            </h2>
+                            <p class="text-gray-600 mt-2">Detecting unusual patterns, outliers, and irregular behaviors</p>
+                        </div>
+
+                        <!-- Detection Summary -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                            <div id="anomaly-summary-cards">
+                                <!-- Summary cards will be generated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Detected Anomalies -->
+                        <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-2">
+                                    <svg class="w-5 h-5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                                    </svg>
+                                    <h3 class="text-xl font-bold text-gray-900">Detected Anomalies</h3>
+                                </div>
+                                <span id="anomaly-count-badge" class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm font-bold">
+                                    <!-- Count will be inserted -->
+                                </span>
+                            </div>
+                            <div id="detected-anomalies-content">
+                                <!-- Anomalies will be listed here -->
+                            </div>
+                        </div>
+
+                        <!-- Pattern Analysis -->
+                        <div class="bg-white rounded-lg shadow-sm p-6">
+                            <div class="flex items-center gap-2 mb-4">
+                                <svg class="w-5 h-5 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path>
+                                </svg>
+                                <h3 class="text-xl font-bold text-gray-900">Unusual Patterns</h3>
+                            </div>
+                            <div id="pattern-analysis-content">
+                                <!-- Pattern analysis will be generated here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="ai-tab-recommendations" class="ai-tab-content hidden">
+                        <!-- Recommendations Header -->
+                        <div class="mb-6">
+                            <h2 class="text-2xl font-bold text-gray-900 flex items-center gap-2">
+                                <span>💡</span> Smart Recommendations
+                            </h2>
+                            <p class="text-gray-600 mt-2">AI-driven suggestions for decisions and actions</p>
+                        </div>
+
+                        <!-- Priority Recommendations -->
+                        <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                            <div class="flex items-center gap-2 mb-4">
+                                <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                                </svg>
+                                <h3 class="text-xl font-bold text-gray-900">High Priority Actions</h3>
+                            </div>
+                            <div id="priority-recommendations-content">
+                                <!-- Priority recommendations will be generated here -->
+                            </div>
+                        </div>
+
+                        <!-- Optimization Recommendations -->
+                        <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                            <div class="flex items-center gap-2 mb-4">
+                                <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                                <h3 class="text-xl font-bold text-gray-900">Optimization Opportunities</h3>
+                            </div>
+                            <div id="optimization-recommendations-content">
+                                <!-- Optimization recommendations will be generated here -->
+                            </div>
+                        </div>
+
+                        <!-- Strategic Recommendations -->
+                        <div class="bg-white rounded-lg shadow-sm p-6">
+                            <div class="flex items-center gap-2 mb-4">
+                                <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <h3 class="text-xl font-bold text-gray-900">Strategic Suggestions</h3>
+                            </div>
+                            <div id="strategic-recommendations-content">
+                                <!-- Strategic recommendations will be generated here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="ai-tab-trends" class="ai-tab-content hidden">
+                        <!-- Trend Analysis Header -->
+                        <div class="mb-6">
+                            <h2 class="text-2xl font-bold text-gray-900 flex items-center gap-2">
+                                <span>📈</span> Trend Analysis
+                            </h2>
+                        </div>
+
+                        <!-- Growth and Utilization Trends -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <!-- Growth Trend -->
+                            <div class="bg-white rounded-lg shadow-sm border-l-4 border-blue-500 p-6">
+                                <div class="flex items-center gap-2 mb-4">
+                                    <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                    </svg>
+                                    <h3 class="text-lg font-semibold text-gray-800">Growth Trend</h3>
+                                </div>
+                                <div id="growth-trend-content">
+                                    <!-- Content will be generated dynamically -->
+                                </div>
+                            </div>
+
+                            <!-- Utilization Trend -->
+                            <div class="bg-white rounded-lg shadow-sm border-l-4 border-red-500 p-6">
+                                <div class="flex items-center gap-2 mb-4">
+                                    <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                    </svg>
+                                    <h3 class="text-lg font-semibold text-gray-800">Utilization Trend</h3>
+                                </div>
+                                <div id="utilization-trend-content">
+                                    <!-- Content will be generated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Category Trends -->
+                        <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                            <div class="flex items-center gap-2 mb-4">
+                                <svg class="w-5 h-5 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                                </svg>
+                                <h3 class="text-xl font-bold text-gray-900">Category Trends</h3>
+                            </div>
+                            <div id="category-trends-content" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                                <!-- Content will be generated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Location Trends -->
+                        <div class="bg-white rounded-lg shadow-sm p-6">
+                            <div class="flex items-center gap-2 mb-4">
+                                <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                <h3 class="text-xl font-bold text-gray-900">Location Trends</h3>
+                            </div>
+                            <div id="location-trends-content" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                                <!-- Content will be generated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page content: Integrations -->
+            <div id="integrations-page" class="page-content flex-1 p-6 overflow-y-auto bg-gray-50 hidden">
+                <!-- Integrations Header -->
+                <div class="bg-white rounded-lg shadow-sm mb-6 p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-red-600 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M12 1v6m0 6v6m6-12h-6m6 0h6m-18 0h6m-6 0H1m17.7 4.3l-4.2 4.2m0 0l-4.2 4.2m4.2-4.2l4.2 4.2M6.3 6.3l4.2 4.2"></path></svg>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold text-gray-900">System Integrations</h1>
+                            <p class="text-sm text-gray-500">Connect with external systems to streamline workflows and avoid data silos</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Integration Benefits Banner -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <div class="flex items-start gap-3">
+                            <div class="mt-1">
+                                <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-sm text-gray-900">Integration with other systems</p>
+                                <p class="text-xs text-gray-600 mt-1">Seamless connectivity across platforms</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="mt-1">
+                                <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-sm text-gray-900">Connects with ERP, finance, procurement, maintenance systems, ITSM, etc.</p>
+                                <p class="text-xs text-gray-600 mt-1">Multi-system compatibility</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="mt-1">
+                                <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-sm text-gray-900">Avoids data silos; asset info flows into budgeting, purchasing, service workflows.</p>
+                                <p class="text-xs text-gray-600 mt-1">Unified data ecosystem</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Integration Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                    <!-- ERP Integration -->
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900">ERP System</h3>
+                                        <p class="text-xs text-gray-500">Enterprise Resource Planning</p>
+                                    </div>
+                                </div>
+                                <span class="integration-status bg-green-100 text-green-700 text-xs px-3 py-1 rounded-full" data-system="erp">Connected</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-4">Synchronize asset data with your ERP system for unified resource management and financial tracking.</p>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-gray-600">Last Sync:</span>
+                                    <span class="integration-last-sync text-gray-900 font-medium" data-system="erp">2 minutes ago</span>
+                                </div>
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-gray-600">Sync Status:</span>
+                                    <span class="text-green-600 font-medium">✓ Up to date</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button class="integration-config-btn flex-1 bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm hover:bg-gray-200 transition-colors" data-system="erp">Configure</button>
+                                <button class="integration-sync-btn bg-blue-600 text-white px-4 py-2 rounded-md text-sm hover:bg-blue-700 transition-colors" data-system="erp">Sync Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Finance System Integration -->
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900">Finance System</h3>
+                                        <p class="text-xs text-gray-500">Budget & Cost Tracking</p>
+                                    </div>
+                                </div>
+                                <span class="integration-status bg-green-100 text-green-700 text-xs px-3 py-1 rounded-full" data-system="finance">Connected</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-4">Integrate asset costs with budgeting and expense tracking for accurate financial reporting.</p>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-gray-600">Last Sync:</span>
+                                    <span class="integration-last-sync text-gray-900 font-medium" data-system="finance">5 minutes ago</span>
+                                </div>
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-gray-600">Sync Status:</span>
+                                    <span class="text-green-600 font-medium">✓ Up to date</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button class="integration-config-btn flex-1 bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm hover:bg-gray-200 transition-colors" data-system="finance">Configure</button>
+                                <button class="integration-sync-btn bg-blue-600 text-white px-4 py-2 rounded-md text-sm hover:bg-blue-700 transition-colors" data-system="finance">Sync Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Procurement System Integration -->
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900">Procurement</h3>
+                                        <p class="text-xs text-gray-500">Purchase & Vendor Management</p>
+                                    </div>
+                                </div>
+                                <span class="integration-status bg-green-100 text-green-700 text-xs px-3 py-1 rounded-full" data-system="procurement">Connected</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-4">Streamline asset purchasing workflows and track vendor relationships automatically.</p>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-gray-600">Last Sync:</span>
+                                    <span class="integration-last-sync text-gray-900 font-medium" data-system="procurement">10 minutes ago</span>
+                                </div>
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-gray-600">Sync Status:</span>
+                                    <span class="text-green-600 font-medium">✓ Up to date</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button class="integration-config-btn flex-1 bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm hover:bg-gray-200 transition-colors" data-system="procurement">Configure</button>
+                                <button class="integration-sync-btn bg-blue-600 text-white px-4 py-2 rounded-md text-sm hover:bg-blue-700 transition-colors" data-system="procurement">Sync Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ITSM Integration -->
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path></svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900">ITSM</h3>
+                                        <p class="text-xs text-gray-500">IT Service Management</p>
+                                    </div>
+                                </div>
+                                <span class="integration-status bg-yellow-100 text-yellow-700 text-xs px-3 py-1 rounded-full" data-system="itsm">Pending</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-4">Connect with ServiceNow, Jira Service Management, or similar platforms for ticket management.</p>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-gray-600">Last Sync:</span>
+                                    <span class="integration-last-sync text-gray-500 font-medium" data-system="itsm">Never</span>
+                                </div>
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-gray-600">Sync Status:</span>
+                                    <span class="text-yellow-600 font-medium">⚠ Not configured</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button class="integration-config-btn flex-1 bg-orange-600 text-white px-4 py-2 rounded-md text-sm hover:bg-orange-700 transition-colors" data-system="itsm">Setup Integration</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Maintenance System Integration -->
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900">Maintenance</h3>
+                                        <p class="text-xs text-gray-500">Work Order Management</p>
+                                    </div>
+                                </div>
+                                <span class="integration-status bg-green-100 text-green-700 text-xs px-3 py-1 rounded-full" data-system="maintenance">Connected</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-4">Sync maintenance schedules and work orders with your asset management system.</p>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-gray-600">Last Sync:</span>
+                                    <span class="integration-last-sync text-gray-900 font-medium" data-system="maintenance">1 hour ago</span>
+                                </div>
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-gray-600">Sync Status:</span>
+                                    <span class="text-green-600 font-medium">✓ Up to date</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button class="integration-config-btn flex-1 bg-gray-100 text-gray-700 px-4 py-2 rounded-md text-sm hover:bg-gray-200 transition-colors" data-system="maintenance">Configure</button>
+                                <button class="integration-sync-btn bg-blue-600 text-white px-4 py-2 rounded-md text-sm hover:bg-blue-700 transition-colors" data-system="maintenance">Sync Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ConnectPOS Integration -->
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900">ConnectPOS</h3>
+                                        <p class="text-xs text-gray-500">Point of Sale System</p>
+                                    </div>
+                                </div>
+                                <span class="integration-status bg-gray-100 text-gray-600 text-xs px-3 py-1 rounded-full" data-system="connectpos">Not Connected</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-4">Integrate with ConnectPOS for real-time inventory tracking and sales data synchronization.</p>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-gray-600">Last Sync:</span>
+                                    <span class="integration-last-sync text-gray-500 font-medium" data-system="connectpos">Never</span>
+                                </div>
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-gray-600">Sync Status:</span>
+                                    <span class="text-gray-600 font-medium">○ Disconnected</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button class="integration-config-btn flex-1 bg-indigo-600 text-white px-4 py-2 rounded-md text-sm hover:bg-indigo-700 transition-colors" data-system="connectpos">Connect Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Integration Statistics -->
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                        <div class="text-3xl font-bold text-green-600 mb-2" id="active-integrations-count">4</div>
+                        <p class="text-sm text-gray-600">Active Integrations</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                        <div class="text-3xl font-bold text-blue-600 mb-2" id="total-syncs-count">1,234</div>
+                        <p class="text-sm text-gray-600">Total Syncs (24h)</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                        <div class="text-3xl font-bold text-purple-600 mb-2" id="data-transferred-count">15.8 GB</div>
+                        <p class="text-sm text-gray-600">Data Transferred</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                        <div class="text-3xl font-bold text-orange-600 mb-2" id="sync-errors-count">0</div>
+                        <p class="text-sm text-gray-600">Sync Errors</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page content: Monitor -->
+            <div id="monitor-page" class="page-content flex-1 p-6 overflow-y-auto bg-gray-50 hidden">
+                <div class="bg-white py-4">
+                    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                        <div class="flex items-center gap-2">
+                            <button id="add-monitor-btn" class="bg-red-600 text-white px-4 py-2 flex items-center gap-2 hover:bg-red-700 rounded-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                Add Monitor
+                            </button>
+                            <button id="bulk-upload-btn-monitor" class="bg-red-600 text-white px-4 py-2 flex items-center gap-2 hover:bg-red-700 rounded-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                Bulk Upload
+                            </button>
+                            <button id="delete-selected-btn-monitor" class="bg-white text-black px-4 py-2 flex items-center gap-2 border border-gray-600 hover:bg-gray-200 rounded-md">
+                               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                                Delete Selected
+                            </button>
+                        </div>
+                        <div class="relative w-full md:w-auto">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            <input id="search-monitor" type="text" placeholder="Search by Model, Serial, Location, or Status..." class="bg-white border border-gray-300 text-gray-900 w-full md:w-96 pl-10 pr-4 py-2 focus:outline-none focus:border-red-500 rounded-md">
+                        </div>
+                    </div>
+                </div>
+                 <div class="mt-4 overflow-x-auto">
+                    <div class="min-w-full">
+                        <div class="bg-red-600 flex text-left text-xs font-medium text-white uppercase tracking-wider rounded-t-lg">
+                            <div class="p-4 w-12 flex-shrink-0"><input type="checkbox" class="bg-white border-gray-300 rounded select-all-checkbox"></div>
+                            <div class="p-4 flex-1">Model</div>
+                            <div class="p-4 flex-1">Serial</div>
+                            <div class="p-4 flex-1">Floor Location</div>
+                            <div class="p-4 flex-1">Status</div>
+                            <div class="p-4 w-20 flex-shrink-0 text-center">Action</div>
+                        </div>
+                        <div id="monitor-table-body" class="bg-white rounded-b-lg border border-gray-200 border-t-0">
+                           <!-- Rows will be dynamically inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add/Edit Asset Modal (For Inventory Page) -->
+            <div id="asset-modal" class="modal-overlay fixed inset-0 z-50 items-center justify-center hidden">
+                <div class="bg-white text-black w-full max-w-lg p-6 relative rounded-lg">
+                    <button id="close-asset-modal-btn" class="absolute top-4 right-4 text-gray-600 hover:text-black text-2xl font-bold">&times;</button>
+                    <h2 id="asset-modal-title" class="text-2xl font-bold text-red-600 mb-4 flex items-center">
+                        <!-- Title will be set dynamically -->
+                    </h2>
+                    <form id="asset-form">
+                        <div class="space-y-4">
+                            <div>
+                                <label for="asset-type" class="block text-sm font-medium text-gray-700">Asset Type <span class="text-red-500">*</span></label>
+                                <select id="asset-type" name="asset-type" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm rounded-md border">
+                                    <option value="">Select Type</option>
+                                    <option>Laptop</option>
+                                    <option>Desktop</option>
+                                    <option>Monitor</option>
+                                    <option>Printer</option>
+                                    <option>Mobile Phone</option>
+                                    <option>Network Equipment</option>
+                                    <option>Satellite Phone</option>
+                                    <option>IT Peripherals</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="asset-location" class="block text-sm font-medium text-gray-700">Location <span class="text-red-500">*</span></label>
+                                <select id="asset-location" name="asset-location" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm rounded-md border">
+                                    <option value="">Select Location</option>
+                                    <option>Makati</option>
+                                    <option>Tec-Stop</option>
+                                    <option>Cabuyao</option>
+                                    <option>Canlubang</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="asset-description" class="block text-sm font-medium text-gray-700">Description <span class="text-red-500">*</span></label>
+                                <input type="text" id="asset-description" name="asset-description" placeholder="e.g., Dell Latitude 5420" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm">
+                            </div>
+                            <div>
+                                <label for="asset-model" class="block text-sm font-medium text-gray-700">Model</label>
+                                <input type="text" id="asset-model" name="asset-model" placeholder="e.g., Latitude 5420" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm">
+                            </div>
+                            <div>
+                                <label for="asset-status" class="block text-sm font-medium text-gray-700">Status <span class="text-red-500">*</span></label>
+                                <select id="asset-status" name="asset-status" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm rounded-md border">
+                                    <option value="">Select Status</option>
+                                    <option>Available</option>
+                                    <option>In Use</option>
+                                    <option>Maintenance</option>
+                                    <option>Retired</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="asset-count" class="block text-sm font-medium text-gray-700">Count <span class="text-red-500">*</span></label>
+                                <input type="number" id="asset-count" name="asset-count" value="1" min="0" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm">
+                            </div>
+                            <div>
+                                <label for="asset-notes" class="block text-sm font-medium text-gray-700">Notes</label>
+                                <textarea id="asset-notes" name="asset-notes" rows="3" placeholder="Additional notes..." class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm"></textarea>
+                            </div>
+                        </div>
+                        <div class="mt-6 flex justify-end gap-4">
+                            <button type="button" id="cancel-asset-btn" class="bg-white text-gray-700 px-4 py-2 rounded-md border border-gray-300 hover:bg-gray-50">Cancel</button>
+                            <button type="submit" id="save-asset-btn" class="bg-red-600 text-white px-4 py-2 flex items-center gap-2 hover:bg-red-700 rounded-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                                Save Asset
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Add/Edit Assignee Modal -->
+            <div id="assignee-modal" class="modal-overlay fixed inset-0 z-50 items-center justify-center hidden">
+                <div class="bg-white text-black w-full max-w-lg p-6 relative rounded-lg">
+                    <button id="close-assignee-modal-btn" class="absolute top-4 right-4 text-gray-600 hover:text-black text-2xl font-bold">&times;</button>
+                    <h2 id="assignee-modal-title" class="text-2xl font-bold text-red-600 mb-4 flex items-center">
+                        <!-- Title will be set dynamically -->
+                    </h2>
+                    <form id="assignee-form">
+                        <div class="space-y-4">
+                            <div>
+                                <label for="assignee-full-name" class="block text-sm font-medium text-gray-700">Full Name <span class="text-red-500">*</span></label>
+                                <input type="text" id="assignee-full-name" name="assignee-full-name" placeholder="e.g., John Doe" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm">
+                            </div>
+                            <div>
+                                <label for="assignee-user-id" class="block text-sm font-medium text-gray-700">User ID <span class="text-red-500">*</span></label>
+                                <input type="text" id="assignee-user-id" name="assignee-user-id" placeholder="e.g., johndoe" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm">
+                            </div>
+                            <div>
+                                <label for="assignee-business-unit" class="block text-sm font-medium text-gray-700">Business Unit <span class="text-red-500">*</span></label>
+                                <select id="assignee-business-unit" name="assignee-business-unit" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm rounded-md border">
+                                    <option value="">Select Business Unit</option>
+                                    <option>Controlling</option>
+                                    <option>dX</option>
+                                    <option>GA and Tax</option>
+                                    <option>HRDirect</option>
+                                    <option>Intercompany</option>
+                                    <option>Local HR</option>
+                                    <option>Marketing and Sales</option>
+                                    <option>Master Data & I2L</option>
+                                    <option>Finance OTC</option>
+                                    <option>PMO, SHE & Comms</option>
+                                    <option>STP</option>
+                                    <option>Supply Chain</option>
+                                    <option>Local IT</option>
+                                    <option>Customer Excellence</option>
+                                    <option>HPI</option>
+                                    <option>HPATI</option>
+                                </select>
+                            </div>
+                             <div>
+                                <label for="assignee-computer-name" class="block text-sm font-medium text-gray-700">Computer Name <span class="text-red-500">*</span></label>
+                                <input type="text" id="assignee-computer-name" name="assignee-computer-name" placeholder="e.g., LPH-JDOE-01" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm">
+                            </div>
+                            <div>
+                                <label for="assignee-serial-number" class="block text-sm font-medium text-gray-700">Serial Number</label>
+                                <input type="text" id="assignee-serial-number" name="assignee-serial-number" placeholder="e.g., SN-123456789" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm">
+                            </div>
+                            <div>
+                                <label for="assignee-model" class="block text-sm font-medium text-gray-700">Model</label>
+                                <input type="text" id="assignee-model" name="assignee-model" placeholder="e.g., Latitude 5420" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm">
+                            </div>
+                            <div>
+                                <label for="assignee-remarks" class="block text-sm font-medium text-gray-700">Remarks</label>
+                                <textarea id="assignee-remarks" name="assignee-remarks" rows="3" placeholder="Additional notes..." class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm"></textarea>
+                            </div>
+                        </div>
+                        <div class="mt-6 flex justify-end gap-4">
+                            <button type="button" id="cancel-assignee-btn" class="bg-white text-gray-700 px-4 py-2 rounded-md border border-gray-300 hover:bg-gray-50">Cancel</button>
+                            <button type="submit" id="save-assignee-btn" class="bg-red-600 text-white px-4 py-2 flex items-center gap-2 hover:bg-red-700 rounded-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                                Save Laptop
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Bulk Upload Modals -->
+            <!-- Inventory Modal -->
+            <div id="bulk-upload-modal-inventory" class="modal-overlay fixed inset-0 z-50 items-center justify-center hidden">
+                <div class="bg-white text-black w-full max-w-3xl p-6 relative rounded-lg">
+                    <button id="close-modal-btn-inventory" class="absolute top-4 right-4 text-gray-600 hover:text-black text-2xl font-bold">&times;</button>
+                    <h2 class="text-2xl font-bold text-red-600 mb-4">Bulk Upload Assets</h2>
+                    <div id="upload-area-inventory">
+                        <div class="border-t-4 border-red-600 bg-gray-50 p-4 mb-6 rounded-md">
+                            <h3 class="text-lg font-semibold mb-2">Instructions:</h3>
+                            <ol class="list-decimal list-inside space-y-1 text-gray-700">
+                                <li>Download the sample CSV template.</li>
+                                <li>Required columns: <strong>Asset Type, Location, Description, Status, Count, Model, Notes</strong></li>
+                                <li>Upload the file and preview the data. Click "Confirm Import".</li>
+                            </ol>
+                            <button id="download-template-btn-inventory" class="mt-4 bg-red-600 text-white px-4 py-2 flex items-center gap-2 hover:bg-red-700 rounded-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                Download Template
+                            </button>
+                        </div>
+                        <input type="file" id="csv-file-input-inventory" class="hidden" accept=".csv">
+                        <div id="drop-zone-inventory" class="border-2 border-dashed border-gray-300 p-8 text-center rounded-lg cursor-pointer hover:border-red-500 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 mx-auto text-red-500 mb-4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                            <p class="text-gray-700"><span class="font-semibold text-red-600">Click to upload</span> or drag and drop</p>
+                            <p class="text-xs text-gray-500 mt-1">CSV files only</p>
+                        </div>
+                    </div>
+                    <div id="preview-area-inventory" class="hidden">
+                        <h3 class="text-lg font-semibold mb-2">Data Preview</h3>
+                        <div id="preview-table-container-inventory" class="max-h-64 overflow-y-auto mb-4 border rounded"></div>
+                        <div class="flex justify-end gap-2">
+                            <button id="cancel-import-btn-inventory" class="bg-gray-500 text-white px-4 py-2 rounded-md hover:bg-gray-600">Cancel</button>
+                            <button id="confirm-import-btn-inventory" class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700">Confirm Import</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assignee Modal -->
+            <div id="bulk-upload-modal-assignee" class="modal-overlay fixed inset-0 z-50 items-center justify-center hidden">
+                <div class="bg-white text-black w-full max-w-3xl p-6 relative rounded-lg">
+                    <button id="close-modal-btn-assignee" class="absolute top-4 right-4 text-gray-600 hover:text-black text-2xl font-bold">&times;</button>
+                    <h2 class="text-2xl font-bold text-red-600 mb-4">Bulk Upload Laptop Assignees</h2>
+                    <div id="upload-area-assignee">
+                        <div class="border-t-4 border-red-600 bg-gray-50 p-4 mb-6 rounded-md">
+                            <h3 class="text-lg font-semibold mb-2">Instructions:</h3>
+                            <ol class="list-decimal list-inside space-y-1 text-gray-700">
+                                <li>Required columns: <strong>Full Name, User ID, Business Unit, Computer Name, Serial Number, Model, Remarks</strong></li>
+                            </ol>
+                            <button id="download-template-btn-assignee" class="mt-4 bg-red-600 text-white px-4 py-2 flex items-center gap-2 hover:bg-red-700 rounded-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                Download Template
+                            </button>
+                        </div>
+                        <input type="file" id="csv-file-input-assignee" class="hidden" accept=".csv">
+                        <div id="drop-zone-assignee" class="border-2 border-dashed border-gray-300 p-8 text-center rounded-lg cursor-pointer hover:border-red-500 transition-colors">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 mx-auto text-red-500 mb-4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                            <p class="text-gray-700"><span class="font-semibold text-red-600">Click to upload</span> or drag and drop</p>
+                        </div>
+                    </div>
+                    <div id="preview-area-assignee" class="hidden">
+                        <h3 class="text-lg font-semibold mb-2">Data Preview</h3>
+                        <div id="preview-table-container-assignee" class="max-h-64 overflow-y-auto mb-4 border rounded"></div>
+                        <div class="flex justify-end gap-2">
+                            <button id="cancel-import-btn-assignee" class="bg-gray-500 text-white px-4 py-2 rounded-md hover:bg-gray-600">Cancel</button>
+                            <button id="confirm-import-btn-assignee" class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700">Confirm Import</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FA Asset Modal -->
+            <div id="bulk-upload-modal-fa-asset" class="modal-overlay fixed inset-0 z-50 items-center justify-center hidden">
+                <div class="bg-white text-black w-full max-w-3xl p-6 relative rounded-lg">
+                    <button id="close-modal-btn-fa-asset" class="absolute top-4 right-4 text-gray-600 hover:text-black text-2xl font-bold">&times;</button>
+                    <h2 class="text-2xl font-bold text-red-600 mb-4">Bulk Upload FA IT Assets</h2>
+                    <div id="upload-area-fa-asset">
+                        <div class="border-t-4 border-red-600 bg-gray-50 p-4 mb-6 rounded-md">
+                            <h3 class="text-lg font-semibold mb-2">Instructions:</h3>
+                            <ol class="list-decimal list-inside space-y-1 text-gray-700">
+                                <li>Required columns: <strong>Location, Asset Type, Asset #, Inventory #, Asset Description, Capitalized On, Model, Serial Number, Asset Status, Floor Location</strong></li>
+                            </ol>
+                            <button id="download-template-btn-fa-asset" class="mt-4 bg-red-600 text-white px-4 py-2 flex items-center gap-2 hover:bg-red-700 rounded-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                Download Template
+                            </button>
+                        </div>
+                        <input type="file" id="csv-file-input-fa-asset" class="hidden" accept=".csv">
+                        <div id="drop-zone-fa-asset" class="border-2 border-dashed border-gray-300 p-8 text-center rounded-lg cursor-pointer hover:border-red-500 transition-colors">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 mx-auto text-red-500 mb-4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                            <p class="text-gray-700"><span class="font-semibold text-red-600">Click to upload</span> or drag and drop</p>
+                        </div>
+                    </div>
+                    <div id="preview-area-fa-asset" class="hidden">
+                        <h3 class="text-lg font-semibold mb-2">Data Preview</h3>
+                        <div id="preview-table-container-fa-asset" class="max-h-64 overflow-y-auto mb-4 border rounded"></div>
+                        <div class="flex justify-end gap-2">
+                            <button id="cancel-import-btn-fa-asset" class="bg-gray-500 text-white px-4 py-2 rounded-md hover:bg-gray-600">Cancel</button>
+                            <button id="confirm-import-btn-fa-asset" class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700">Confirm Import</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monitor Modal -->
+            <div id="bulk-upload-modal-monitor" class="modal-overlay fixed inset-0 z-50 items-center justify-center hidden">
+                 <div class="bg-white text-black w-full max-w-3xl p-6 relative rounded-lg">
+                    <button id="close-modal-btn-monitor" class="absolute top-4 right-4 text-gray-600 hover:text-black text-2xl font-bold">&times;</button>
+                    <h2 class="text-2xl font-bold text-red-600 mb-4">Bulk Upload Monitors</h2>
+                    <div id="upload-area-monitor">
+                        <div class="border-t-4 border-red-600 bg-gray-50 p-4 mb-6 rounded-md">
+                            <h3 class="text-lg font-semibold mb-2">Instructions:</h3>
+                            <ol class="list-decimal list-inside space-y-1 text-gray-700">
+                                <li>Required columns: <strong>Model, Serial, Floor Location, Status</strong></li>
+                            </ol>
+                            <button id="download-template-btn-monitor" class="mt-4 bg-red-600 text-white px-4 py-2 flex items-center gap-2 hover:bg-red-700 rounded-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                Download Template
+                            </button>
+                        </div>
+                        <input type="file" id="csv-file-input-monitor" class="hidden" accept=".csv">
+                        <div id="drop-zone-monitor" class="border-2 border-dashed border-gray-300 p-8 text-center rounded-lg cursor-pointer hover:border-red-500 transition-colors">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 mx-auto text-red-500 mb-4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                            <p class="text-gray-700"><span class="font-semibold text-red-600">Click to upload</span> or drag and drop</p>
+                        </div>
+                    </div>
+                    <div id="preview-area-monitor" class="hidden">
+                        <h3 class="text-lg font-semibold mb-2">Data Preview</h3>
+                        <div id="preview-table-container-monitor" class="max-h-64 overflow-y-auto mb-4 border rounded"></div>
+                        <div class="flex justify-end gap-2">
+                            <button id="cancel-import-btn-monitor" class="bg-gray-500 text-white px-4 py-2 rounded-md hover:bg-gray-600">Cancel</button>
+                            <button id="confirm-import-btn-monitor" class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700">Confirm Import</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add/Edit FA IT Asset Modal -->
+            <div id="fa-asset-modal" class="modal-overlay fixed inset-0 z-50 items-center justify-center hidden">
+                <div class="bg-white text-black w-full max-w-2xl p-6 relative rounded-lg">
+                    <button id="close-fa-asset-modal-btn" class="absolute top-4 right-4 text-gray-600 hover:text-black text-2xl font-bold">&times;</button>
+                    <h2 id="fa-asset-modal-title" class="text-2xl font-bold text-red-600 mb-4 flex items-center">
+                        <!-- Title will be set dynamically -->
+                    </h2>
+                    <form id="fa-asset-form">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="fa-asset-location" class="block text-sm font-medium text-gray-700">Location <span class="text-red-500">*</span></label>
+                                <select id="fa-asset-location" name="fa-asset-location" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm rounded-md border">
+                                    <option value="">Select Location</option>
+                                    <option>Makati</option>
+                                    <option>Tec-Stop</option>
+                                    <option>Cabuyao</option>
+                                    <option>Canlubang</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="fa-asset-type" class="block text-sm font-medium text-gray-700">Asset Type <span class="text-red-500">*</span></label>
+                                <select id="fa-asset-type" name="fa-asset-type" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm rounded-md border">
+                                    <option value="">Select Type</option>
+                                    <option>Laptop</option>
+                                    <option>Desktop</option>
+                                    <option>Monitor</option>
+                                    <option>Printer</option>
+                                    <option>Mobile Phone</option>
+                                    <option>Network Equipment</option>
+                                    <option>Satellite Phone</option>
+                                    <option>IT Peripherals</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="fa-asset-number" class="block text-sm font-medium text-gray-700">Asset # <span class="text-red-500">*</span></label>
+                                <input type="text" id="fa-asset-number" name="fa-asset-number" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm">
+                            </div>
+                            <div>
+                                <label for="fa-asset-inventory-number" class="block text-sm font-medium text-gray-700">Inventory #</label>
+                                <input type="text" id="fa-asset-inventory-number" name="fa-asset-inventory-number" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="fa-asset-description" class="block text-sm font-medium text-gray-700">Asset Description <span class="text-red-500">*</span></label>
+                                <input type="text" id="fa-asset-description" name="fa-asset-description" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm">
+                            </div>
+                             <div>
+                                <label for="fa-asset-model" class="block text-sm font-medium text-gray-700">Model</label>
+                                <input type="text" id="fa-asset-model" name="fa-asset-model" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm">
+                            </div>
+                            <div>
+                                <label for="fa-asset-serial" class="block text-sm font-medium text-gray-700">Serial Number</label>
+                                <input type="text" id="fa-asset-serial" name="fa-asset-serial" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm">
+                            </div>
+                             <div>
+                                <label for="fa-asset-capitalized-on" class="block text-sm font-medium text-gray-700">Capitalized On</label>
+                                <input type="date" id="fa-asset-capitalized-on" name="fa-asset-capitalized-on" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm">
+                            </div>
+                             <div>
+                                <label for="fa-asset-floor" class="block text-sm font-medium text-gray-700">Floor Location</label>
+                                <select id="fa-asset-floor" name="fa-asset-floor" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm rounded-md border">
+                                    <option value="">Select Floor</option>
+                                    <option>22nd</option>
+                                    <option>23rd</option>
+                                    <option>24th</option>
+                                    <option>25th</option>
+                                </select>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="fa-asset-status" class="block text-sm font-medium text-gray-700">Asset Status <span class="text-red-500">*</span></label>
+                                <select id="fa-asset-status" name="fa-asset-status" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm rounded-md border">
+                                    <option value="">Select Status</option>
+                                    <option>Available</option>
+                                    <option>In Use</option>
+                                    <option>Maintenance</option>
+                                    <option>Retired</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mt-6 flex justify-end gap-4">
+                            <button type="button" id="cancel-fa-asset-btn" class="bg-white text-gray-700 px-4 py-2 rounded-md border border-gray-300 hover:bg-gray-50">Cancel</button>
+                            <button type="submit" id="save-fa-asset-btn" class="bg-red-600 text-white px-4 py-2 flex items-center gap-2 hover:bg-red-700 rounded-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                                Save Asset
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Add/Edit Monitor Modal -->
+            <div id="monitor-modal" class="modal-overlay fixed inset-0 z-50 items-center justify-center hidden">
+                <div class="bg-white text-black w-full max-w-lg p-6 relative rounded-lg">
+                    <button id="close-monitor-modal-btn" class="absolute top-4 right-4 text-gray-600 hover:text-black text-2xl font-bold">&times;</button>
+                    <h2 id="monitor-modal-title" class="text-2xl font-bold text-red-600 mb-4 flex items-center">
+                        <!-- Title will be set dynamically -->
+                    </h2>
+                    <form id="monitor-form">
+                        <div class="space-y-4">
+                            <div>
+                                <label for="monitor-model" class="block text-sm font-medium text-gray-700">Model <span class="text-red-500">*</span></label>
+                                <input type="text" id="monitor-model" name="monitor-model" placeholder="e.g., P2419H" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm">
+                            </div>
+                            <div>
+                                <label for="monitor-serial" class="block text-sm font-medium text-gray-700">Serial Number <span class="text-red-500">*</span></label>
+                                <input type="text" id="monitor-serial" name="monitor-serial" placeholder="e.g., SN-MON-A1" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm">
+                            </div>
+                            <div>
+                                <label for="monitor-floor-location" class="block text-sm font-medium text-gray-700">Floor Location <span class="text-red-500">*</span></label>
+                                <select id="monitor-floor-location" name="monitor-floor-location" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm rounded-md border">
+                                    <option value="">Select Floor</option>
+                                    <option>22nd</option>
+                                    <option>23rd</option>
+                                    <option>24th</option>
+                                    <option>25th</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="monitor-status" class="block text-sm font-medium text-gray-700">Status <span class="text-red-500">*</span></label>
+                                <select id="monitor-status" name="monitor-status" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm rounded-md border">
+                                    <option value="">Select Status</option>
+                                    <option>Available</option>
+                                    <option>In Use</option>
+                                    <option>Maintenance</option>
+                                    <option>Retired</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mt-6 flex justify-end gap-4">
+                            <button type="button" id="cancel-monitor-btn" class="bg-white text-gray-700 px-4 py-2 rounded-md border border-gray-300 hover:bg-gray-50">Cancel</button>
+                            <button type="submit" id="save-monitor-btn" class="bg-red-600 text-white px-4 py-2 flex items-center gap-2 hover:bg-red-700 rounded-md">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                                Save Monitor
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Integration Configuration Modal -->
+            <div id="integration-config-modal" class="modal-overlay fixed inset-0 z-50 items-center justify-center hidden">
+                <div class="bg-white text-black w-full max-w-2xl p-6 relative rounded-lg shadow-lg max-h-[90vh] overflow-y-auto">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold text-gray-800 flex items-center gap-2">
+                            <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            <span id="integration-modal-title">Configure Integration</span>
+                        </h2>
+                        <button id="close-integration-config-modal" class="text-gray-500 hover:text-gray-700">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </button>
+                    </div>
+                    
+                    <form id="integration-config-form" class="space-y-6">
+                        <!-- System Info Display -->
+                        <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                            <h3 class="text-sm font-semibold text-gray-900 mb-3">Integration Details</h3>
+                            <div class="grid grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <span class="text-gray-600">System:</span>
+                                    <span id="config-system-name" class="ml-2 font-medium text-gray-900">-</span>
+                                </div>
+                                <div>
+                                    <span class="text-gray-600">Status:</span>
+                                    <span id="config-system-status" class="ml-2 font-medium">-</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- API Configuration -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">API Endpoint URL</label>
+                            <input type="url" id="integration-api-url" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500" placeholder="https://api.example.com/v1">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">API Key / Access Token</label>
+                            <input type="password" id="integration-api-key" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500" placeholder="Enter your API key">
+                        </div>
+
+                        <!-- Sync Settings -->
+                        <div class="border-t pt-6">
+                            <h3 class="text-sm font-semibold text-gray-900 mb-4">Sync Settings</h3>
+                            
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Sync Frequency</label>
+                                <select id="integration-sync-frequency" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500">
+                                    <option value="realtime">Real-time (Webhook)</option>
+                                    <option value="5min">Every 5 minutes</option>
+                                    <option value="15min" selected>Every 15 minutes</option>
+                                    <option value="30min">Every 30 minutes</option>
+                                    <option value="1hour">Every hour</option>
+                                    <option value="manual">Manual only</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Data Sync Direction</label>
+                                <select id="integration-sync-direction" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500">
+                                    <option value="bidirectional">Bi-directional (Two-way sync)</option>
+                                    <option value="push">Push only (Assets → System)</option>
+                                    <option value="pull">Pull only (System → Assets)</option>
+                                </select>
+                            </div>
+
+                            <!-- Sync Options -->
+                            <div class="space-y-3">
+                                <label class="flex items-center">
+                                    <input type="checkbox" id="integration-auto-sync" class="mr-2 w-4 h-4 text-red-600 rounded focus:ring-red-500" checked>
+                                    <span class="text-sm text-gray-700">Enable automatic synchronization</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" id="integration-notify-errors" class="mr-2 w-4 h-4 text-red-600 rounded focus:ring-red-500" checked>
+                                    <span class="text-sm text-gray-700">Send notifications on sync errors</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" id="integration-validate-data" class="mr-2 w-4 h-4 text-red-600 rounded focus:ring-red-500" checked>
+                                    <span class="text-sm text-gray-700">Validate data before sync</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Data Mapping (Optional) -->
+                        <div class="border-t pt-6">
+                            <h3 class="text-sm font-semibold text-gray-900 mb-2">Field Mapping</h3>
+                            <p class="text-xs text-gray-600 mb-4">Map your asset fields to the external system fields</p>
+                            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                                <div class="grid grid-cols-2 gap-4 text-xs">
+                                    <div class="font-semibold text-gray-700">Asset Field</div>
+                                    <div class="font-semibold text-gray-700">External Field</div>
+                                    <div class="text-gray-600">Asset Type → </div>
+                                    <div class="text-gray-900">category</div>
+                                    <div class="text-gray-600">Serial Number → </div>
+                                    <div class="text-gray-900">serial_id</div>
+                                    <div class="text-gray-600">Status → </div>
+                                    <div class="text-gray-900">asset_status</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex justify-between items-center pt-6 border-t">
+                            <button type="button" id="integration-test-connection" class="bg-gray-100 text-gray-700 px-4 py-2 rounded-md border border-gray-300 hover:bg-gray-200 flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                Test Connection
+                            </button>
+                            <div class="flex gap-2">
+                                <button type="button" id="cancel-integration-config" class="bg-white text-gray-700 px-4 py-2 rounded-md border border-gray-300 hover:bg-gray-50">Cancel</button>
+                                <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 flex items-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    Save Configuration
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Confirmation Modal -->
+            <div id="confirm-modal" class="modal-overlay fixed inset-0 z-50 items-center justify-center hidden">
+                <div class="bg-white text-black w-full max-w-sm p-6 relative rounded-lg shadow-lg">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Confirm Action</h2>
+                    <p id="confirm-modal-message" class="text-gray-600 mb-6">Are you sure you want to proceed?</p>
+                    <div class="flex justify-end gap-4">
+                        <button id="confirm-modal-cancel-btn" class="bg-white text-gray-700 px-4 py-2 rounded-md border border-gray-300 hover:bg-gray-50">Cancel</button>
+                        <button id="confirm-modal-confirm-btn" class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700">Confirm</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Report Generation Modal -->
+            <div id="report-modal" class="modal-overlay fixed inset-0 z-50 items-center justify-center hidden">
+                <div class="bg-white text-black w-full max-w-4xl p-6 relative rounded-lg shadow-lg flex flex-col h-[90vh]">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 id="report-modal-title" class="text-2xl font-bold text-red-600">Generated Report</h2>
+                        <button id="close-report-modal-btn" class="text-gray-600 hover:text-black text-2xl font-bold">&times;</button>
+                    </div>
+                    <div id="report-modal-content" class="flex-grow border rounded-lg p-4 overflow-y-auto bg-gray-50">
+                        <p class="text-center text-gray-500">Report content will be displayed here...</p>
+                    </div>
+                    <div class="mt-6 flex justify-end gap-4">
+                        <button class="bg-gray-600 text-white px-4 py-2 rounded-md hover:bg-gray-700">Print</button>
+                        <button class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700">Export</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Chat Interface -->
+            <!-- Chat Toggle Button -->
+            <button 
+                type="button"
+                id="chat-toggle-btn" 
+                class="fixed bottom-6 right-6 bg-red-600 text-white rounded-full w-16 h-16 flex items-center justify-center shadow-lg hover:bg-red-700 transition-all hover:scale-110 cursor-pointer" 
+                style="pointer-events: auto !important; z-index: 9999;">
+                <svg class="w-8 h-8 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                </svg>
+                <span id="unread-badge" class="absolute -top-1 -right-1 bg-yellow-400 text-gray-900 text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center hidden pointer-events-none">!</span>
+            </button>
+
+            <!-- Chat Panel -->
+            <div id="chat-panel" class="fixed bottom-6 right-6 w-96 h-[600px] bg-white rounded-lg shadow-2xl hidden flex-col z-50 border border-gray-200">
+                <!-- Chat Header -->
+                <div class="bg-red-600 text-white p-4 rounded-t-lg flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h1M3 12h1M12 21v-1m6.364-1.636l-.707-.707m-12.728 0l-.707.707m0-12.728l.707-.707m12.728.707l-.707-.707"></path>
+                        </svg>
+                        <div>
+                            <h3 class="font-bold">AI Assistant</h3>
+                            <p class="text-xs opacity-90">Ask me anything about your assets</p>
+                        </div>
+                    </div>
+                    <button id="chat-close-btn" class="text-white hover:text-gray-200">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Chat Messages -->
+                <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50">
+                    <!-- Welcome message -->
+                    <div class="flex gap-2">
+                        <div class="w-8 h-8 rounded-full bg-red-600 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h1M3 12h1M12 21v-1m6.364-1.636l-.707-.707m-12.728 0l-.707.707m0-12.728l.707-.707m12.728.707l-.707-.707"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <div class="bg-white rounded-lg p-3 shadow-sm">
+                                <p class="text-sm text-gray-800">👋 Hi! I'm your AI assistant. I can help you with:</p>
+                                <ul class="text-sm text-gray-700 mt-2 space-y-1 list-disc list-inside">
+                                    <li>Asset information and statistics</li>
+                                    <li>Recommendations and insights</li>
+                                    <li>Troubleshooting and guidance</li>
+                                    <li>General questions about IT assets</li>
+                                </ul>
+                                <p class="text-sm text-gray-800 mt-2">What would you like to know?</p>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-1">Just now</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div id="quick-actions" class="px-4 py-2 bg-gray-100 border-t border-gray-200">
+                    <p class="text-xs text-gray-600 mb-2">Quick questions:</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button class="quick-action-btn text-xs bg-white border border-gray-300 px-3 py-1 rounded-full hover:bg-gray-50 transition-colors" data-question="How many assets do I have?">
+                            📊 Total assets?
+                        </button>
+                        <button class="quick-action-btn text-xs bg-white border border-gray-300 px-3 py-1 rounded-full hover:bg-gray-50 transition-colors" data-question="Which assets are at risk of failure?">
+                            ⚠️ At-risk assets?
+                        </button>
+                        <button class="quick-action-btn text-xs bg-white border border-gray-300 px-3 py-1 rounded-full hover:bg-gray-50 transition-colors" data-question="What should I do first?">
+                            💡 Top priority?
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat Input -->
+                <div class="p-4 border-t border-gray-200 bg-white rounded-b-lg">
+                    <div class="flex gap-2">
+                        <input 
+                            type="text" 
+                            id="chat-input" 
+                            placeholder="Ask anything about your assets..." 
+                            class="flex-1 border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-red-500"
+                        >
+                        <button id="chat-send-btn" class="bg-red-600 text-white rounded-lg px-4 py-2 hover:bg-red-700 transition-colors flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2">💡 Tip: I have access to your current asset data!</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+    <script src="script.js"></script>
+    <!-- Export functionality for Power BI integration -->
+    <script src="export-functions.js"></script>
+    
+    <!-- CRITICAL: Inline button fix - runs after DOM is fully loaded -->
+    <script>
+        // Wait for everything to load
+        window.addEventListener('load', function() {
+            console.log('=== Button Fix Script Running ===');
+            
+            // Get elements
+            const notificationBell = document.getElementById('notification-bell');
+            const notificationsPanel = document.getElementById('notifications-panel');
+            const closeNotificationsBtn = document.getElementById('close-notifications');
+            const chatButton = document.getElementById('chat-toggle-btn');
+            const chatPanel = document.getElementById('chat-panel');
+            const chatCloseBtn = document.getElementById('chat-close-btn');
+            
+            console.log('Notification Bell:', notificationBell);
+            console.log('Notifications Panel:', notificationsPanel);
+            console.log('Close Notifications Button:', closeNotificationsBtn);
+            console.log('Chat Button:', chatButton);
+            console.log('Chat Panel:', chatPanel);
+            console.log('Chat Close Button:', chatCloseBtn);
+            
+            // Function to close notifications panel
+            function closeNotificationsPanel() {
+                if (notificationsPanel) {
+                    notificationsPanel.classList.add('hidden');
+                    console.log('✓ Notifications panel closed');
+                }
+            }
+            
+            // Function to close chat panel
+            function closeChatPanel() {
+                if (chatPanel) {
+                    chatPanel.classList.add('hidden');
+                    chatPanel.classList.remove('flex');
+                    console.log('✓ Chat panel closed');
+                }
+            }
+            
+            // Fix notification bell
+            if (notificationBell) {
+                // Remove any existing listeners
+                const newBell = notificationBell.cloneNode(true);
+                notificationBell.parentNode.replaceChild(newBell, notificationBell);
+                
+                newBell.addEventListener('click', function(e) {
+                    console.log('✓ NOTIFICATION BELL CLICKED!');
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    if (notificationsPanel) {
+                        const isHidden = notificationsPanel.classList.contains('hidden');
+                        if (isHidden) {
+                            notificationsPanel.classList.remove('hidden');
+                            console.log('Notifications panel opened');
+                        } else {
+                            closeNotificationsPanel();
+                        }
+                    } else {
+                        alert('Notification bell clicked!\n\nNote: Notification panel not found in DOM.\nThe bell button IS working!');
+                    }
+                });
+                console.log('✓ Notification bell click handler attached');
+            } else {
+                console.error('✗ Notification bell element not found!');
+            }
+            
+            // Close notifications button handler
+            if (closeNotificationsBtn) {
+                closeNotificationsBtn.addEventListener('click', function(e) {
+                    console.log('✓ CLOSE NOTIFICATIONS BUTTON CLICKED!');
+                    e.preventDefault();
+                    e.stopPropagation();
+                    closeNotificationsPanel();
+                });
+                console.log('✓ Close notifications button handler attached');
+            }
+            
+            // Fix chat button  
+            if (chatButton) {
+                // Remove any existing listeners
+                const newChat = chatButton.cloneNode(true);
+                chatButton.parentNode.replaceChild(newChat, chatButton);
+                
+                newChat.addEventListener('click', function(e) {
+                    console.log('✓ CHAT BUTTON CLICKED!');
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    if (chatPanel) {
+                        const isHidden = chatPanel.classList.contains('hidden');
+                        if (isHidden) {
+                            chatPanel.classList.remove('hidden');
+                            chatPanel.classList.add('flex');
+                            console.log('Chat panel opened');
+                        } else {
+                            closeChatPanel();
+                        }
+                    } else {
+                        alert('Chat button clicked!\n\nNote: Chat panel not found in DOM.\nThe chat button IS working!');
+                    }
+                });
+                console.log('✓ Chat button click handler attached');
+            } else {
+                console.error('✗ Chat button element not found!');
+            }
+            
+            // Chat close button handler
+            if (chatCloseBtn) {
+                chatCloseBtn.addEventListener('click', function(e) {
+                    console.log('✓ CHAT CLOSE BUTTON CLICKED!');
+                    e.preventDefault();
+                    e.stopPropagation();
+                    closeChatPanel();
+                });
+                console.log('✓ Chat close button handler attached');
+            }
+            
+            // Click outside to close panels
+            document.addEventListener('click', function(e) {
+                // Close notifications panel if clicking outside
+                if (notificationsPanel && 
+                    !notificationsPanel.classList.contains('hidden') &&
+                    !notificationsPanel.contains(e.target) && 
+                    !document.getElementById('notification-bell').contains(e.target)) {
+                    console.log('✓ Clicked outside notifications panel - closing');
+                    closeNotificationsPanel();
+                }
+                
+                // Close chat panel if clicking outside
+                if (chatPanel && 
+                    !chatPanel.classList.contains('hidden') &&
+                    !chatPanel.contains(e.target) && 
+                    !document.getElementById('chat-toggle-btn').contains(e.target)) {
+                    console.log('✓ Clicked outside chat panel - closing');
+                    closeChatPanel();
+                }
+            });
+            console.log('✓ Click-outside-to-close handlers attached');
+            
+            // Escape key to close panels
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    if (!notificationsPanel.classList.contains('hidden')) {
+                        console.log('✓ ESC pressed - closing notifications panel');
+                        closeNotificationsPanel();
+                    }
+                    if (!chatPanel.classList.contains('hidden')) {
+                        console.log('✓ ESC pressed - closing chat panel');
+                        closeChatPanel();
+                    }
+                }
+            });
+            console.log('✓ ESC key handler attached');
+            
+            console.log('=== Button Fix Script Complete ===');
+        });
+    </script>
+</body>
+</html>
